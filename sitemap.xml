@@ -3,20 +3,26 @@
 
   <url>
     <loc>https://alembro.com/</loc>
-    <lastmod>2026-08-21</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <priority>1.0</priority>
   </url>
 
   <url>
     <loc>https://alembro.com/pages/privacy.html</loc>
-    <lastmod>2026-08-21</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <priority>0.8</priority>
   </url>
 
   <url>
     <loc>https://alembro.com/pages/delete.html</loc>
-    <lastmod>2026-08-21</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://alembro.com/pages/changelog.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.4</priority>
   </url>
 
 </urlset>

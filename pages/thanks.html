@@ -4,13 +4,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Solicitação Enviada | Alembro</title>
+    <title>Mensagem enviada | Alembro</title>
+    <meta name="robots" content="noindex">
     <link rel="icon" href="../assets/images/favicon.png" type="image/png">
 
-    <meta name="robots" content="noindex">
-
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Montserrat:wght@800&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@800&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 
@@ -24,149 +25,344 @@
             --primary-hover: #2563eb;
             --accent: #8b5cf6;
             --success: #10b981;
+            --flow-green: #16A34A;
+            --app-gradient: linear-gradient(45deg, #15803D 0%, #16A34A 50%, #049271 100%);
+            --stock-gradient: linear-gradient(45deg, #003366 0%, #0056A3 50%, #3399FF 100%);
             --border: #2dd4bf20;
+            --line: #343a46;
+            --soft: #b6c2d1;
+            --gutter: max(5vw, 18px);
+            --title: 'Montserrat', 'Inter', sans-serif;
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Inter', sans-serif;
+            min-width: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 92px;
         }
 
         body {
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            line-height: 1.6;
+            min-height: 100vh;
             display: flex;
             flex-direction: column;
-            height: 100vh;
-            overflow: hidden;
-            /* Remove o scroll */
+            background: var(--bg-color);
+            color: var(--text-main);
+            font: 17px/1.6 'Inter', sans-serif;
+            overflow-x: clip;
         }
 
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
+        button,
+        input {
+            font: inherit;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        ul,
+        ol {
+            list-style: none;
+        }
+
+        :focus-visible {
+            outline: 3px solid var(--primary);
+            outline-offset: 3px;
+        }
+
+        h1,
+        h2 {
+            font-family: var(--title);
+            font-weight: 800;
+            line-height: 1.12;
+            letter-spacing: -0.02em;
+            text-wrap: balance;
+        }
+
+        main {
+            flex: 1;
+        }
+
+        .wrap {
             width: 100%;
+            max-width: 1240px;
+            margin: 0 auto;
         }
 
-        .gradient-text {
-            background: linear-gradient(90deg, var(--primary), var(--accent));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+        .btn,
+        .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            min-height: 48px;
+            padding: 12px 24px;
+            border-radius: 8px;
+            border: 1px solid transparent;
+            font-weight: 600;
+            text-decoration: none;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s, border-color 0.2s;
+        }
+
+        .btn {
+            background: #f8fafc;
+            color: #0f1115;
+        }
+
+        .btn:hover {
+            background: #d7e3dd;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border-color: currentColor;
+            color: var(--text-main);
+        }
+
+        .btn-outline:hover {
+            background: rgba(248, 250, 252, 0.12);
         }
 
         header {
-            padding: 20px 0;
-            border-bottom: 1px solid var(--border);
-            background: rgba(15, 17, 21, 0.9);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 0 var(--gutter);
+            background: rgba(15, 17, 21, 0.94);
+            backdrop-filter: blur(10px);
         }
 
-        nav {
+        header nav {
+            max-width: 1240px;
+            min-height: 72px;
+            margin: 0 auto;
             display: flex;
-            justify-content: center;
-            /* Centraliza a logo */
             align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        header :is(.btn, .btn-outline) {
+            min-height: 44px;
+            padding: 8px 18px;
+            font-size: 15px;
         }
 
         .logo {
             display: flex;
             align-items: center;
             gap: 10px;
+            font: 800 1.55rem var(--title);
+            letter-spacing: -0.02em;
             text-decoration: none;
-            color: var(--text-main);
         }
 
-        .logo h1 {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 1.8rem;
-            font-weight: 800;
-            letter-spacing: -0.5px;
-            text-shadow: 0 0 15px rgba(59, 130, 246, 0.6);
-        }
-
-        main {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 20px;
-            animation: fadeIn 0.5s ease-out;
-        }
-
-        .success-icon {
-            font-size: 5rem;
-            color: var(--success);
-            margin-bottom: 20px;
-            text-shadow: 0 0 30px rgba(16, 185, 129, 0.3);
-        }
-
-        .title {
-            font-size: 2.5rem;
-            margin-bottom: 15px;
-            font-weight: 800;
-        }
-
-        .desc {
-            color: var(--text-dim);
-            font-size: 1.15rem;
-            max-width: 500px;
-            margin-bottom: 40px;
-        }
-
-        .btn-primary {
-            background: var(--primary);
-            color: #fff;
-            padding: 15px 35px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 600;
-            border: none;
-            cursor: pointer;
-            transition: 0.3s;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 1.1rem;
-        }
-
-        .btn-primary:hover {
-            background: var(--primary-hover);
-            transform: translateY(-2px);
-            box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3);
+        .logo img {
+            display: block;
+            width: 34px;
+            height: 34px;
         }
 
         footer {
-            text-align: center;
-            padding: 20px;
-            border-top: 1px solid var(--border);
+            border-top: 1px solid #2c323d;
+            padding: 36px var(--gutter);
             color: var(--text-dim);
-            font-size: 0.9rem;
+            font-size: 15px;
         }
 
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
+        footer .wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 28px;
+        }
+
+        footer p {
+            margin-right: auto;
+        }
+
+        footer a:hover {
+            color: #fff;
+        }
+
+        @media (max-width: 640px) {
+            header nav {
+                min-height: 64px;
             }
 
-            to {
-                opacity: 1;
-                transform: translateY(0);
+            .logo {
+                font-size: 1.2rem;
+                gap: 7px;
+            }
+
+            .logo img {
+                width: 26px;
+                height: 26px;
+            }
+
+            header :is(.btn, .btn-outline) {
+                padding: 8px 13px;
+                font-size: 14px;
             }
         }
 
-        @media (max-width: 768px) {
-            .title {
-                font-size: 2rem;
+        .thanks {
+            display: grid;
+            grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+            gap: 32px 80px;
+            align-items: center;
+            padding: clamp(36px, 5vw, 72px) 0 clamp(28px, 4vw, 52px);
+        }
+
+        .thanks-band {
+            padding: 0 var(--gutter);
+        }
+
+        h1 {
+            font-size: clamp(34px, 4.3vw, 60px);
+        }
+
+        .thanks p {
+            margin-top: 18px;
+            max-width: 50ch;
+            color: var(--soft);
+            font-size: clamp(17px, 1.4vw, 20px);
+        }
+
+        .next li {
+            position: relative;
+            padding: 0 0 22px 34px;
+            color: var(--soft);
+        }
+
+        .next li:last-child {
+            padding-bottom: 0;
+        }
+
+        .next b {
+            display: block;
+            color: #fff;
+            font-size: 18px;
+        }
+
+        .next li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 6px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            border: 3px solid #5f8f7d;
+        }
+
+        .next li:first-child::before {
+            content: '\f00c';
+            display: grid;
+            place-items: center;
+            left: -3px;
+            top: 3px;
+            width: 22px;
+            height: 22px;
+            border: 0;
+            background: var(--success);
+            color: #04261b;
+            font: 900 12px 'Font Awesome 6 Free';
+        }
+
+        .next li:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            left: 6px;
+            top: 30px;
+            bottom: 0;
+            border-left: 4px dotted #5f8f7d;
+        }
+
+        .game {
+            position: relative;
+            overflow: hidden;
+            background: #143a32;
+        }
+
+        .game canvas {
+            display: block;
+            width: 100%;
+            height: 400px;
+            touch-action: manipulation;
+            cursor: pointer;
+        }
+
+        .game-top {
+            position: absolute;
+            inset: 24px var(--gutter) auto;
+            pointer-events: none;
+        }
+
+        .game-top .wrap {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px 28px;
+        }
+
+        .game-top h2 {
+            font-size: clamp(21px, 2vw, 28px);
+        }
+
+        .game-top p {
+            color: #dbe7e2;
+        }
+
+        .game-top .btn {
+            margin-left: auto;
+            pointer-events: auto;
+        }
+
+        .score {
+            display: none;
+            gap: 24px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .score b {
+            display: block;
+            font: 800 24px/1.1 var(--title);
+        }
+
+        .playing .score {
+            display: flex;
+        }
+
+        .playing .btn,
+        .playing .game-intro {
+            display: none;
+        }
+
+        @media (max-width: 820px) {
+            .thanks {
+                grid-template-columns: minmax(0, 1fr);
             }
 
-            .success-icon {
-                font-size: 4rem;
+            .game-top .btn {
+                margin-left: 0;
+            }
+
+            .game canvas {
+                height: 430px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
             }
         }
     </style>
@@ -174,28 +370,335 @@
 
 <body>
     <header>
-        <nav class="container">
-            <a href="../index.html" class="logo">
-                <div class="logo-text">
-                    <h1>Alembro</h1>
-                </div>
-            </a>
+        <nav>
+            <a href="../index.html" class="logo"><img src="../assets/images/favicon.png" alt="" width="34"
+                    height="34">Alembro</a>
+            <a href="../index.html" class="btn-outline">Voltar para o site</a>
         </nav>
     </header>
 
     <main>
-        <i class="fas fa-check-circle success-icon"></i>
-        <h2 class="title gradient-text">Solicitação Enviada!</h2>
-        <p class="desc">Recebemos seus dados com sucesso. Logo um de nossos especialistas entrará em contato para
-            entender o desafio da sua empresa.</p>
-        <a href="../index.html" class="btn-primary">
-            <i class="fas fa-arrow-left"></i> Voltar para o Site
-        </a>
+        <div class="thanks-band">
+            <div class="wrap thanks">
+                <div>
+                    <h1>Mensagem entregue</h1>
+                    <p>Obrigado por contar como a sua empresa trabalha. Alguém do nosso time responde em até 24 horas
+                        para marcar uma conversa.</p>
+                </div>
+                <ol class="next">
+                    <li><b>Recebemos a sua mensagem</b>Ela já está com a equipe.</li>
+                    <li><b>A gente lê com calma</b>Para chegar na conversa entendendo o seu cenário.</li>
+                    <li><b>Retorno em até 24 horas</b>Por e-mail, WhatsApp ou telefone.</li>
+                </ol>
+            </div>
+        </div>
+
+        <section class="game" id="game" aria-labelledby="game-title">
+            <canvas id="game-canvas" tabindex="-1" role="img"
+                aria-label="Jogo: uma picape na estrada pula obstáculos e recolhe caixas"></canvas>
+            <div class="game-top">
+                <div class="wrap">
+                    <div class="game-intro">
+                        <h2 id="game-title">Enquanto isso, leve a carga</h2>
+                        <p id="game-text" aria-live="polite">Espaço, seta para cima ou toque para pular.</p>
+                    </div>
+                    <div class="score" aria-hidden="true">
+                        <span><b id="score-boxes">0</b>caixas</span>
+                        <span><b id="score-km">0,0</b>km</span>
+                        <span><b id="score-best">0</b>recorde</span>
+                    </div>
+                    <button type="button" class="btn" id="game-start">Dirigir</button>
+                </div>
+            </div>
+        </section>
     </main>
 
     <footer>
-        <p>&copy; 2026 Alembro. Todos os direitos reservados.</p>
+        <div class="wrap">
+            <p>&copy; 2026 Alembro. Todos os direitos reservados.</p>
+            <a href="changelog.html">Changelog</a>
+            <a href="privacy.html">Política de Privacidade</a>
+            <a href="delete.html">Excluir conta</a>
+        </div>
     </footer>
+
+    <script>
+        // Joguinho da espera. Sem carregar nada de fora: tudo é desenhado no canvas.
+        const game = document.getElementById('game');
+        const canvas = document.getElementById('game-canvas');
+        const ctx = canvas.getContext('2d');
+        const startButton = document.getElementById('game-start');
+        const gameTitle = document.getElementById('game-title');
+        const gameText = document.getElementById('game-text');
+        const scoreBoxes = document.getElementById('score-boxes');
+        const scoreKm = document.getElementById('score-km');
+        const scoreBest = document.getElementById('score-best');
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const BEST_KEY = 'alembro-entregas-recorde';
+
+        const BODY = new Path2D('M2 18h52V4q0-4 5-4h24q5 0 8 4l12 14 17 5q5 2 5 7v10H2z');
+        const SKIRT = new Path2D('M2 29h123v11H2z');
+        const GLASS = new Path2D('M62 6h19l11 13H62z');
+        const HAT = new Path2D('M66 11a6 6 0 0 1 12 0h3v1.5H66z');
+
+        let width = 0, height = 0, ground = 0, truckX = 0, narrow = false;
+        let state = 'cruise';
+        let distance = 0, speed = 0, lift = 0, liftSpeed = 0, time = 0, last = 0, frame = 0, crashedAt = 0;
+        let obstacles = [], boxes = [], puffs = [], flying = [], nextObstacle = 0, nextBox = 0, collected = 0, best = 0;
+        try { best = Number(localStorage.getItem(BEST_KEY)) || 0; } catch (err) { /* sem armazenamento, sem recorde */ }
+
+        function resize() {
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            // Em tela estreita o desenho encolhe, para sobrar estrada à frente e dar tempo de pular.
+            narrow = canvas.clientWidth < 600;
+            const zoom = narrow ? 0.72 : 1;
+            width = canvas.clientWidth / zoom;
+            height = canvas.clientHeight / zoom;
+            canvas.width = canvas.clientWidth * dpr;
+            canvas.height = canvas.clientHeight * dpr;
+            ctx.setTransform(dpr * zoom, 0, 0, dpr * zoom, 0, 0);
+            ground = height - 62;
+            truckX = Math.max(24, Math.min(width * 0.16, 260));
+        }
+
+        const random = (from, to) => from + Math.random() * (to - from);
+        const START_SPEED = 300, JUMP = 720, GRAVITY = 1800;
+
+        function start() {
+            state = 'play';
+            distance = 0; collected = 0; lift = 0; liftSpeed = 0;
+            speed = START_SPEED;
+            obstacles = []; boxes = []; flying = [];
+            nextObstacle = 620;
+            nextBox = 60;
+            scoreBoxes.textContent = 0;
+            scoreBest.textContent = best;
+            game.classList.add('playing');
+            canvas.focus({ preventScroll: true });
+            run();
+        }
+
+        function jump() {
+            if (state === 'play' && lift === 0) liftSpeed = JUMP;
+        }
+
+        function crash() {
+            state = 'crash';
+            crashedAt = time;
+            for (let i = 0; i < 5; i++) {
+                flying.push({ x: truckX + 20 + i * 6, y: ground - 46, vx: random(60, 260), vy: random(-420, -220), a: 0, va: random(-8, 8) });
+            }
+            const record = collected > best;
+            if (record) {
+                best = collected;
+                try { localStorage.setItem(BEST_KEY, best); } catch (err) { /* idem */ }
+            }
+            const load = collected === 1 ? '1 caixa' : `${collected} caixas`;
+            gameTitle.textContent = record ? 'Novo recorde!' : 'Caiu a carga!';
+            gameText.textContent = `Você recolheu ${load} em ${km()} km. Recorde: ${best}.`;
+            startButton.textContent = 'Tentar de novo';
+            game.classList.remove('playing');
+        }
+
+        const km = () => (distance / 900).toFixed(1).replace('.', ',');
+
+        function update(dt) {
+            time += dt;
+            const wanted = state === 'play' ? START_SPEED + Math.min(narrow ? 120 : 260, distance / 60) : state === 'crash' ? 0 : START_SPEED * 0.7;
+            speed += (wanted - speed) * (1 - Math.exp(-dt * (state === 'crash' ? 5 : 2)));
+            const step = speed * dt;
+            distance += step;
+
+            if (liftSpeed || lift) {
+                lift += liftSpeed * dt;
+                liftSpeed -= GRAVITY * dt;
+                if (lift <= 0) { lift = 0; liftSpeed = 0; }
+            }
+
+            if (state === 'play') {
+                nextObstacle -= step;
+                nextBox -= step;
+                if (nextObstacle <= 0) {
+                    const kind = ['cone', 'cow', 'hole', 'barrier'][Math.floor(Math.random() * 4)];
+                    obstacles.push({ kind, x: width + 40, w: { cone: 24, cow: 58, hole: 56, barrier: 44 }[kind], h: { cone: 34, cow: 40, hole: 5, barrier: 42 }[kind] });
+                    nextObstacle = speed * random(1.25, 2.3);
+                }
+                if (nextBox <= 0) {
+                    boxes.push({ x: width + 40, y: Math.random() < 0.5 ? 26 : random(92, 118) });
+                    nextBox = speed * random(0.7, 1.6);
+                }
+                for (const o of obstacles) {
+                    const hit = truckX + 112 > o.x + 6 && truckX + 14 < o.x + o.w - 6 && lift < o.h - 6;
+                    if (hit) { crash(); break; }
+                }
+                boxes = boxes.filter(b => {
+                    const caught = truckX + 122 > b.x && truckX < b.x + 24 && lift < b.y + 22 && lift + 54 > b.y;
+                    if (caught) scoreBoxes.textContent = ++collected;
+                    return !caught;
+                });
+                scoreKm.textContent = km();
+            }
+            obstacles.forEach(o => { o.x -= step; });
+            boxes.forEach(b => { b.x -= step; });
+            obstacles = obstacles.filter(o => o.x > -90);
+            boxes = boxes.filter(b => b.x > -40);
+
+            flying.forEach(f => {
+                f.x += f.vx * dt; f.y += f.vy * dt; f.vy += 1100 * dt; f.a += f.va * dt;
+                if (f.y > ground - 8) { f.y = ground - 8; f.vy *= -0.35; f.vx *= 0.6; f.va *= 0.4; }
+            });
+
+            if (lift === 0 && Math.random() < dt * (6 + speed * 0.09)) {
+                puffs.push({ x: truckX + 4, y: ground - 3, r: 4, vx: -speed * 0.75 - random(8, 30), vy: -random(5, 16), age: 0 });
+            }
+            puffs.forEach(p => { p.x += p.vx * dt; p.y += p.vy * dt; p.r += 13 * dt; p.age += dt; });
+            puffs = puffs.filter(p => p.age < 1.1);
+        }
+
+        function hills(base, amp, length, shift, color) {
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            ctx.moveTo(0, height);
+            for (let x = 0; x <= width + 16; x += 16) {
+                const at = (x + shift) / length;
+                ctx.lineTo(x, base + Math.sin(at) * amp + Math.sin(at * 2.3 + 1) * amp * 0.45);
+            }
+            ctx.lineTo(width + 16, height);
+            ctx.fill();
+        }
+
+        const rect = (color, x, y, w, h) => { ctx.fillStyle = color; ctx.fillRect(x, y, w, h); };
+        const shape = (color, ...points) => {
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            points.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y));
+            ctx.fill();
+        };
+        const dot = (color, x, y, r) => { ctx.fillStyle = color; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.3); ctx.fill(); };
+
+        // Os mesmos lugares da página inicial, passando ao fundo.
+        const PLACES = [
+            (x, y) => { rect('#f4ecdc', x, y - 50, 92, 50); rect('#6b3a26', x + 16, y - 32, 18, 32); rect('#f9dcae', x + 58, y - 36, 18, 15); shape('#b65a3a', [x - 10, y - 48], [x + 46, y - 86], [x + 102, y - 48]); },
+            (x, y) => { shape('#2c6cae', [x, y], [x, y - 70], [x + 80, y - 104], [x + 160, y - 70], [x + 160, y]); rect('#0a2745', x + 38, y - 58, 84, 58); rect('#d7a76a', x + 48, y - 22, 26, 22); rect('#d7a76a', x + 78, y - 22, 26, 22); },
+            (x, y) => { rect('#2a3a5c', x, y - 92, 160, 92); rect('#42557f', x - 6, y - 98, 172, 8); for (let i = 0; i < 10; i++) rect(i % 3 ? '#f9dcae' : '#42557f', x + 14 + (i % 5) * 28, y - 78 + (i > 4) * 34, 18, 20); },
+            (x, y) => { rect('#153a30', x, y - 150, 106, 150); rect('#10b981', x + 14, y - 136, 78, 52); ctx.fillStyle = '#f0fbf6'; ctx.beginPath(); ctx.roundRect(x + 34, y - 124, 38, 31, 7); ctx.fill(); dot('#04261b', x + 45, y - 111, 4); dot('#04261b', x + 61, y - 111, 4); for (let i = 0; i < 6; i++) rect('#f9dcae', x + 18 + (i % 3) * 27, y - 68 + (i > 2) * 28, 16, 16); },
+        ];
+
+        function drawObstacle({ kind, x }) {
+            if (kind === 'cone') {
+                shape('#e8743b', [x, ground], [x + 12, ground - 34], [x + 24, ground]);
+                shape('#fff', [x + 5, ground - 13], [x + 19, ground - 13], [x + 16.5, ground - 21], [x + 7.5, ground - 21]);
+            } else if (kind === 'hole') {
+                ctx.fillStyle = '#0b1210';
+                ctx.beginPath(); ctx.ellipse(x + 28, ground + 2, 28, 7, 0, 0, 6.3); ctx.fill();
+            } else if (kind === 'barrier') {
+                rect('#f4ecdc', x, ground - 42, 44, 16); rect('#d2542a', x + 4, ground - 42, 10, 16); rect('#d2542a', x + 24, ground - 42, 10, 16);
+                rect('#111a17', x + 6, ground - 26, 5, 26); rect('#111a17', x + 33, ground - 26, 5, 26);
+            } else {
+                const nod = Math.sin(time * 3) * 1.5;
+                rect('#e9e2d2', x + 12, ground - 18, 6, 18); rect('#e9e2d2', x + 40, ground - 18, 6, 18);
+                ctx.fillStyle = '#fff8ea'; ctx.beginPath(); ctx.roundRect(x + 8, ground - 40, 44, 25, 9); ctx.fill();
+                dot('#2b2622', x + 24, ground - 31, 7); dot('#2b2622', x + 41, ground - 25, 5);
+                ctx.fillStyle = '#fff8ea'; ctx.beginPath(); ctx.roundRect(x - 3, ground - 45 + nod, 19, 15, 5); ctx.fill();
+                dot('#2b2622', x + 5, ground - 39 + nod, 1.8); ctx.fillStyle = '#e7a9a0'; ctx.beginPath(); ctx.roundRect(x - 5, ground - 37 + nod, 9, 8, 3); ctx.fill();
+            }
+        }
+
+        function drawBox(x, y) {
+            rect('#d7a76a', x, y, 24, 22);
+            rect('#ad7f48', x + 9, y, 6, 22);
+        }
+
+        function drawTruck() {
+            const bounce = lift ? 0 : Math.sin(time * 20) * 0.5 + Math.sin(distance * 0.05) * 1.1;
+            ctx.fillStyle = `rgba(8, 18, 16, ${0.5 - Math.min(0.35, lift / 300)})`;
+            ctx.beginPath(); ctx.ellipse(truckX + 62, ground + 1, 66 - lift * 0.2, 5, 0, 0, 6.3); ctx.fill();
+            ctx.save();
+            ctx.translate(truckX + 62, ground - 52 - lift + 40);
+            ctx.rotate(lift ? -liftSpeed / JUMP * 0.1 : 0);
+            ctx.translate(-62, -40);
+            ctx.save();
+            ctx.translate(0, bounce);
+            if (state !== 'crash') { rect('#d7a76a', 8, 6, 18, 12); rect('#d7a76a', 28, 9, 18, 9); }
+            ctx.fillStyle = '#1fb457'; ctx.fill(BODY);
+            ctx.fillStyle = '#128240'; ctx.fill(SKIRT);
+            ctx.fillStyle = '#d8f3f0'; ctx.fill(GLASS);
+            dot('#8a5a3a', 72, 12.5, 4.5);
+            ctx.fillStyle = '#f4ecdc'; ctx.fill(HAT);
+            rect('#f9dcae', 118, 25, 7, 5);
+            ctx.restore();
+            for (const x of [28, 99]) {
+                dot('#0b100e', x, 41, 11); dot('#b8c6c0', x, 41, 5.5);
+                ctx.save(); ctx.translate(x, 41); ctx.rotate(distance / 11);
+                rect('#0b100e', -5.5, -0.9, 11, 1.8); rect('#0b100e', -0.9, -5.5, 1.8, 11);
+                ctx.restore();
+            }
+            ctx.restore();
+        }
+
+        function draw() {
+            const sky = ctx.createLinearGradient(0, 0, 0, ground);
+            sky.addColorStop(0, '#10242a'); sky.addColorStop(0.55, '#1d4a4a'); sky.addColorStop(1, '#6d9c86');
+            ctx.fillStyle = sky; ctx.fillRect(0, 0, width, height);
+            ctx.globalAlpha = 0.16; dot('#f6d3a1', width * 0.78, ground - 110, 100); ctx.globalAlpha = 1;
+            dot('#f9dcae', width * 0.78, ground - 110, 48);
+            hills(ground - 92, 24, 260, distance * 0.08, '#3b7768');
+            hills(ground - 52, 18, 190, distance * 0.2, '#23594c');
+
+            const gap = 430, shift = distance * 0.45, first = Math.floor(shift / gap) - 1;
+            for (let i = first; i * gap - shift < width + 60; i++) {
+                PLACES[((i % 4) + 4) % 4](i * gap - shift + 120, ground - 18);
+            }
+            rect('#17443a', 0, ground - 20, width, 40);
+            rect('#26322f', 0, ground - 10, width, 44);
+            ctx.strokeStyle = '#f5f8f6'; ctx.lineWidth = 6; ctx.lineCap = 'round';
+            ctx.setLineDash([0, 17]); ctx.lineDashOffset = distance % 17;
+            ctx.beginPath(); ctx.moveTo(-10, ground + 20); ctx.lineTo(width + 10, ground + 20); ctx.stroke();
+            ctx.setLineDash([]);
+            rect('#102d27', 0, ground + 34, width, height);
+
+            for (const p of puffs) { ctx.globalAlpha = 0.4 * (1 - p.age / 1.1); dot('#d6e4dc', p.x, p.y, p.r); }
+            ctx.globalAlpha = 1;
+            obstacles.forEach(drawObstacle);
+            boxes.forEach(b => drawBox(b.x, ground - b.y - 22 + Math.sin(time * 4 + b.x * 0.01) * 3));
+            drawTruck();
+            flying.forEach(f => { ctx.save(); ctx.translate(f.x, f.y); ctx.rotate(f.a); drawBox(-12, -14); ctx.restore(); });
+        }
+
+        function tick(now) {
+            const dt = Math.min(0.033, (now - last) / 1000 || 0.016);
+            last = now;
+            update(dt);
+            draw();
+            // Com menos movimento pedido pelo sistema, a cena só anda durante o jogo.
+            if (reduceMotion && state === 'crash' && time - crashedAt > 1.5) return;
+            frame = requestAnimationFrame(tick);
+        }
+
+        function run() {
+            cancelAnimationFrame(frame);
+            last = performance.now();
+            frame = requestAnimationFrame(tick);
+        }
+
+        startButton.addEventListener('click', start);
+        canvas.addEventListener('pointerdown', (e) => {
+            if (state === 'play') { e.preventDefault(); jump(); }
+            else if (state === 'cruise' || time - crashedAt > 0.8) start();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (state !== 'play' || !['Space', 'ArrowUp'].includes(e.code)) return;
+            e.preventDefault();
+            jump();
+        });
+        new ResizeObserver(() => { resize(); draw(); }).observe(canvas);
+        resize();
+        new IntersectionObserver(([entry]) => {
+            cancelAnimationFrame(frame);
+            if (entry.isIntersecting && (!reduceMotion || state === 'play')) run();
+        }).observe(game);
+        if (reduceMotion) draw();
+    </script>
 </body>
 
 </html>

@@ -9,7 +9,8 @@ index.html, 404.html, delete.html, CNAME, robots.txt, sitemap.xml   (raiz — ex
 pages/
   privacy.html    política de privacidade
   delete.html     solicitação de exclusão de conta (Alembro APP e STOCK)
-  thanks.html     página de agradecimento pós-contato
+  thanks.html     agradecimento pós-contato, com joguinho em canvas
+  changelog.html  linha do tempo das versões de todos os produtos
   conta.html      painel de conta do Alembro FLOW (login/sessão/empresas/assinante/plano/faturas — tudo real, ver seção abaixo)
 assets/
   images/         favicon e .webp usados no index
@@ -25,7 +26,30 @@ Cada página HTML é autocontida: tem seu próprio `<style>` inline com os desig
 
 **Não renomeie nem mova `pages/delete.html` nem `pages/privacy.html`.** Essas URLs estão cadastradas fora deste repositório (App Store Connect / Google Play Console — link de exclusão de conta e política de privacidade exigidos por política das lojas) e em `sitemap.xml`. **Já aconteceu de verdade**: a reorganização de pastas de 21/08/2026 (`e5f618f`) moveu `delete.html` da raiz pra `pages/`, e ninguém atualizou o cadastro na Play Console — resultado, `https://alembro.com/delete` (a URL antiga, servida via resolução de extensão do Jekyll) virou 404 e a Play Console rejeitou o app com "Link para a Exclusão de Dados inválido" (achado em 24/08/2026). **`delete.html` na raiz hoje é justamente o stub de redirect** dessa correção (meta refresh + `location.replace` pra `pages/delete.html`, `noindex` + `rel="canonical"` pra não confundir SEO) — mantém a URL antiga viva pra qualquer lugar que ainda a referencie, mas a URL correta cadastrada na Play Console deveria ser `https://alembro.com/pages/delete.html`. Se algum dia precisar mesmo mover essas páginas de novo, deixe um redirect no caminho antigo, do mesmo jeito.
 
-## Os 3 produtos e suas cores
+## Home (`index.html`)
+
+A página segue um dia de trabalho, inspirada na "Jornada do dia" do APP: 07:30 APP, 10:00 STOCK, 14:00 Office, 18:30 Alembro AI e, por último, as entregas (em construção). A mesma estrada pontilhada aparece na abertura, no cabeçalho (progresso da leitura), nas entregas e nas outras páginas.
+
+- **O WebERP agora se chama Alembro Office** (16/12/2026) em todo texto visível. O endereço da API continua `weberp.alembro.com`: é host real, não troque.
+- **Telas de produto são desenhadas em HTML/CSS/SVG**, não são imagens. `stockcelular.webp`, `weberplaptop.webp`, `flowcelular.webp` e `stockprancheta.webp` ficaram em `assets/images/` sem uso.
+- **Veículos:** `createRide()` move a picape da abertura e o caminhão das entregas (e a picape do `404.html`, que tem uma cópia da função). A posição de destino vem da rolagem (`goal`), e a física, o balanço e a poeira rodam em `requestAnimationFrame`, só com a cena visível.
+- **`prefers-reduced-motion`** deixa veículos e telas parados. Mantenha isso em animação nova.
+- **Gráfico do Alembro AI:** os totais de `STORES`, `NORTH_SELLERS` e `MARINA_CLASSES` precisam fechar entre si, e dezembro precisa bater com a resposta de "este mês".
+- **O Alembro FLOW não aparece na home, por decisão do dono (16/12/2026).** Ele continua só no modal "Entrar" e em `pages/conta.html`. Não reintroduza seção, card ou FAQ do FLOW na home sem pedido.
+- **Dados das telas de exemplo são fictícios** (clientes, vendedores, valores) e cada uma tem um aviso curto. Não use nome nem número de cliente real.
+- **A demonstração do Alembro AI é fixa** (`AI_ROLES` × `AI_QUESTIONS` no script): não chama IA nem backend.
+- **Entregas:** três passos (vendedor agenda no APP, logística monta a viagem no Office, motorista comprova no STOCK), sempre como "em construção". Não prometa data nem dê os passos como prontos.
+- Os botões com `data-interest` preenchem o campo "Interesse" do formulário de contato; o valor precisa ser igual ao texto de uma `<option>`.
+
+## Outras páginas
+
+- **`404.html`** é servida em qualquer endereço inexistente (inclusive `/a/b`), por isso escreve `<base href="/">` fora de `file://`. Sem isso, imagens e links quebram em endereços com subpasta.
+- **`delete.html` da raiz** redireciona por caminho relativo. Com `/pages/...`, abrir o arquivo do disco dava tela em branco.
+- **`pages/thanks.html`**: o jogo só captura teclado depois do clique em "Dirigir". O recorde fica em `localStorage` (`alembro-entregas-recorde`).
+- **`pages/changelog.html`** (link só no rodapé): uma `<article class="release" data-product="app|stock|office|ai">` por versão, da mais nova para a mais antiga; `#app`, `#stock`, `#office` e `#ai` filtram. O texto é público: sem nome de cliente, sistema de terceiros, detalhe de segurança ou recurso ainda não entregue. Os originais em `changelogs/` são internos e estão no `.gitignore`, porque o GitHub Pages publica qualquer arquivo versionado.
+- **`pages/privacy.html`**: o texto é jurídico. Mudança de visual não altera o texto nem a data de atualização.
+
+## Os produtos e suas cores
 
 Cada produto tem identidade visual própria — **não misture as cores entre eles**:
 
@@ -33,6 +57,8 @@ Cada produto tem identidade visual própria — **não misture as cores entre el
 |---|---|---|
 | Alembro APP (força de vendas / CRM) | `--app-gradient` (verde→teal, gradiente) | `.app-gradient-text`, `.btn-app-solid` |
 | Alembro STOCK (controle de estoque) | `--stock-gradient` (azul, gradiente) | `.stock-gradient-text`, `.btn-stock-solid` |
+| Alembro Office (gestão web: financeiro, comercial, operações; antigo WebERP) | `--office-field` (`#0f172a`) com verde `#10b981` | seção `#office` da home |
+| Alembro AI (chat de IA instalado no servidor do cliente) | `--ai-field` (`#0b1210`) com verde `#10b981` | seção `#ia` da home |
 | Alembro FLOW (gestão administrativa, produto novo/independente) | `--flow-green` (`#16A34A`, **sólido**, sem gradiente) | badges, botões e avatares do FLOW |
 
 Erro comum já cometido nesta base: usar `--app-gradient` em elementos do FLOW porque as duas cores são "esverdeadas". São produtos diferentes — FLOW é sempre cor sólida.

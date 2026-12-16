@@ -21,3 +21,6 @@ Thumbs.db
 .vscode/
 .idea/
 *.swp
+
+# Changelogs internos: o GitHub Pages publicaria estes arquivos. A versão pública é pages/changelog.html
+changelogs/

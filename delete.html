@@ -9,15 +9,34 @@
          antes da reorganização de pastas (21/08/2026, commit e5f618f). URLs
          externas cadastradas antes disso (App Store Connect, Google Play
          Console) ainda podem apontar pra cá. Não mova pages/delete.html sem
-         atualizar este redirect também. -->
+         atualizar este redirect também. O caminho é relativo de propósito:
+         com barra no começo, abrir o arquivo direto do disco dava tela em
+         branco. -->
     <link rel="canonical" href="https://alembro.com/pages/delete.html">
     <meta name="robots" content="noindex">
-    <meta http-equiv="refresh" content="0; url=/pages/delete.html">
-    <script>window.location.replace("/pages/delete.html");</script>
+    <meta http-equiv="refresh" content="0; url=pages/delete.html">
+    <script>window.location.replace("pages/delete.html");</script>
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 24px;
+            background: #0f1115;
+            color: #f8fafc;
+            font: 17px/1.6 'Inter', sans-serif;
+            text-align: center;
+        }
+
+        a {
+            color: #f6d3a1;
+        }
+    </style>
 </head>
 
 <body>
-    <p>Redirecionando para <a href="/pages/delete.html">a página de exclusão de conta</a>...</p>
+    <p>Redirecionando para <a href="pages/delete.html">a página de exclusão de conta</a>...</p>
 </body>
 
 </html>

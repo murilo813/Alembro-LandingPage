@@ -1,0 +1,1787 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Changelog | Alembro</title>
+    <link rel="canonical" href="https://alembro.com/pages/changelog.html">
+    <link rel="icon" href="../assets/images/favicon.png" type="image/png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-color: #0f1115;
+            --bg-card: #1a1d24;
+            --text-main: #f8fafc;
+            --text-dim: #94a3b8;
+            --primary: #3b82f6;
+            --primary-hover: #2563eb;
+            --accent: #8b5cf6;
+            --success: #10b981;
+            --flow-green: #16A34A;
+            --app-gradient: linear-gradient(45deg, #15803D 0%, #16A34A 50%, #049271 100%);
+            --stock-gradient: linear-gradient(45deg, #003366 0%, #0056A3 50%, #3399FF 100%);
+            --border: #2dd4bf20;
+            --line: #343a46;
+            --soft: #b6c2d1;
+            --gutter: max(5vw, 18px);
+            --title: 'Montserrat', 'Inter', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            min-width: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 92px;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-color);
+            color: var(--text-main);
+            font: 17px/1.6 'Inter', sans-serif;
+            overflow-x: clip;
+        }
+
+        button,
+        input {
+            font: inherit;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        ul,
+        ol {
+            list-style: none;
+        }
+
+        :focus-visible {
+            outline: 3px solid var(--primary);
+            outline-offset: 3px;
+        }
+
+        h1,
+        h2 {
+            font-family: var(--title);
+            font-weight: 800;
+            line-height: 1.12;
+            letter-spacing: -0.02em;
+            text-wrap: balance;
+        }
+
+        main {
+            flex: 1;
+        }
+
+        .wrap {
+            width: 100%;
+            max-width: 1240px;
+            margin: 0 auto;
+        }
+
+        .btn,
+        .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            min-height: 48px;
+            padding: 12px 24px;
+            border-radius: 8px;
+            border: 1px solid transparent;
+            font-weight: 600;
+            text-decoration: none;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s, border-color 0.2s;
+        }
+
+        .btn {
+            background: #f8fafc;
+            color: #0f1115;
+        }
+
+        .btn:hover {
+            background: #d7e3dd;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border-color: currentColor;
+            color: var(--text-main);
+        }
+
+        .btn-outline:hover {
+            background: rgba(248, 250, 252, 0.12);
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 0 var(--gutter);
+            background: rgba(15, 17, 21, 0.94);
+            backdrop-filter: blur(10px);
+        }
+
+        header nav {
+            max-width: 1240px;
+            min-height: 72px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        header :is(.btn, .btn-outline) {
+            min-height: 44px;
+            padding: 8px 18px;
+            font-size: 15px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font: 800 1.55rem var(--title);
+            letter-spacing: -0.02em;
+            text-decoration: none;
+        }
+
+        .logo img {
+            display: block;
+            width: 34px;
+            height: 34px;
+        }
+
+        footer {
+            border-top: 1px solid #2c323d;
+            padding: 36px var(--gutter);
+            color: var(--text-dim);
+            font-size: 15px;
+        }
+
+        footer .wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 28px;
+        }
+
+        footer p {
+            margin-right: auto;
+        }
+
+        footer a:hover {
+            color: #fff;
+        }
+
+        @media (max-width: 640px) {
+            header nav {
+                min-height: 64px;
+            }
+
+            .logo {
+                font-size: 1.2rem;
+                gap: 7px;
+            }
+
+            .logo img {
+                width: 26px;
+                height: 26px;
+            }
+
+            header :is(.btn, .btn-outline) {
+                padding: 8px 13px;
+                font-size: 14px;
+            }
+        }
+
+        .route {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 5px;
+        }
+
+        .route::before,
+        .route i {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle, #3d4a52 1.3px, transparent 1.9px) 0 0 / 12px 5px repeat-x;
+        }
+
+        .route i {
+            background-image: radial-gradient(circle, #f6d3a1 1.6px, transparent 2.2px);
+            clip-path: inset(0 calc(100% - var(--p, 0) * 100%) 0 0);
+        }
+
+        .doc-head {
+            padding: clamp(36px, 5vw, 72px) var(--gutter);
+            background:
+                radial-gradient(circle, #f5f8f6 2.600px, transparent 3.400px) 4px 100% / 17px 24px repeat-x,
+                linear-gradient(#26322f, #26322f) 0 100% / 100% 24px no-repeat,
+                linear-gradient(#0f1115, #10242a 30%, #1d4a4a 74%, #4d7d6d);
+            padding-bottom: clamp(60px, 7vw, 96px);
+        }
+
+        .doc-head h1 {
+            max-width: 20ch;
+            font-size: clamp(32px, 3.9vw, 54px);
+        }
+
+        .doc-head p {
+            margin-top: 14px;
+            color: #dbe7e2;
+        }
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 32px 0 40px;
+        }
+
+        .filters a {
+            padding: 8px 16px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            color: var(--soft);
+            font-size: 15px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .filters a:hover {
+            color: #fff;
+        }
+
+        .filters a[aria-current] {
+            border-color: #f8fafc;
+            background: #f8fafc;
+            color: #0f1115;
+        }
+
+        .log-band {
+            padding: 0 var(--gutter) 90px;
+        }
+
+        .release {
+            --dot: #16A34A;
+            display: grid;
+            grid-template-columns: 120px minmax(0, 72ch);
+            gap: 0 64px;
+            position: relative;
+            padding-bottom: 48px;
+        }
+
+        .release[hidden] {
+            display: none;
+        }
+
+        .release[data-product="stock"] {
+            --dot: #3399FF;
+        }
+
+        .release[data-product="office"] {
+            --dot: #94a3b8;
+        }
+
+        .release[data-product="ai"] {
+            --dot: #f6d3a1;
+        }
+
+        .release::before {
+            content: '';
+            position: absolute;
+            left: 144px;
+            top: 8px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--dot);
+        }
+
+        .release::after {
+            content: '';
+            position: absolute;
+            left: 149px;
+            top: 32px;
+            bottom: 2px;
+            border-left: 4px dotted #3d4a52;
+        }
+
+        .release time {
+            padding-top: 2px;
+            color: var(--soft);
+            font-size: 15px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .release h2 {
+            font-size: 20px;
+            line-height: 1.5;
+        }
+
+        .release h2 span {
+            margin-left: 6px;
+            color: var(--soft);
+            font: 500 16px 'Inter', sans-serif;
+            letter-spacing: 0;
+        }
+
+        .release p {
+            color: #c9d3df;
+        }
+
+        .release h3 {
+            margin: 14px 0 4px;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .release li {
+            position: relative;
+            padding-left: 18px;
+            color: #c9d3df;
+            font-size: 16px;
+        }
+
+        .release li::before {
+            content: '';
+            position: absolute;
+            left: 2px;
+            top: 11px;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: #5d6878;
+        }
+
+        .release strong {
+            color: #fff;
+            font-weight: 600;
+        }
+
+        @media (max-width: 720px) {
+            .release {
+                grid-template-columns: minmax(0, 1fr);
+                padding-left: 32px;
+            }
+
+            .release::before {
+                left: 0;
+            }
+
+            .release::after {
+                left: 5px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <a href="../index.html" class="logo"><img src="../assets/images/favicon.png" alt="" width="34"
+                    height="34">Alembro</a>
+            <a href="../index.html" class="btn-outline">Voltar para o site</a>
+        </nav>
+        <div class="route" aria-hidden="true"><i></i></div>
+    </header>
+
+    <main>
+        <div class="doc-head">
+            <div class="wrap">
+                <h1>Changelog</h1>
+                <p>O que mudou em cada produto, do mais novo para o mais antigo.</p>
+            </div>
+        </div>
+        <div class="log-band">
+            <div class="wrap">
+                <nav class="filters" aria-label="Filtrar por produto">
+                    <a href="#tudo" aria-current="true">Tudo</a>
+                    <a href="#app">APP</a>
+                    <a href="#stock">STOCK</a>
+                    <a href="#office">Office</a>
+                    <a href="#ai">AI</a>
+                </nav>
+
+                <!-- Uma <article> por versão, da mais nova para a mais antiga. -->
+                <article class="release" data-product="ai">
+                    <time datetime="2026-12-16">16 dez 2026</time>
+                    <div>
+                        <h2>Alembro AI</h2>
+                        <p>Acesso por loja e vendedor em fase de teste. O próximo passo é aplicar as restrições nas consultas.</p>
+                    </div>
+                </article>
+                <article class="release" data-product="ai">
+                    <time datetime="2026-12-04">4 dez 2026</time>
+                    <div>
+                        <h2>Alembro AI</h2>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li>Gráficos no chat, em seis tipos, com exportação em PDF</li>
+                            <li>Tabelas exportadas em CSV e Excel, pelo botão ou pedindo na conversa</li>
+                            <li>Relatórios salvos: guarde uma resposta e rode de novo com outros filtros, sem usar a IA</li>
+                            <li>Estoque e contas a receber em uma data passada</li>
+                            <li>Estoque ideal, com sugestão de transferência entre lojas</li>
+                        </ul>
+                        <h3>Outras mudanças</h3>
+                        <ul>
+                            <li>O chat avisa quando um filtro foi ignorado ou a lista foi cortada</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="office">
+                    <time datetime="2026-12-02">2 dez 2026</time>
+                    <div>
+                        <h2>Alembro Office <span>1.3.23</span></h2>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li>CRM: clientes por vendedor, atendidos e não atendidos, com destaque para os de fora da carteira</li>
+                            <li>CRM: o último contato considera venda, observação e visita</li>
+                        </ul>
+                        <h3>Correções</h3>
+                        <ul>
+                            <li>Orçamento reaberto conta como uma única negociação</li>
+                            <li>Ajustes em visitas por filial e orçamentos perdidos</li>
+                        </ul>
+                        <h3>Outras mudanças</h3>
+                        <ul>
+                            <li>O período escolhido é lembrado entre as telas do CRM</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="app">
+                    <time datetime="2026-12-01">1 dez 2026</time>
+                    <div>
+                        <h2>Alembro APP <span>1.1.14</span></h2>
+                        <h3>Correções</h3>
+                        <ul>
+                            <li>O botão "Sair" agora sempre leva à tela de login</li>
+                        </ul>
+                        <h3>Outras mudanças</h3>
+                        <ul>
+                            <li>Calendários, confirmações de exclusão, janelas e cores padronizados em todo o app</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="app">
+                    <time datetime="2026-11-30">30 nov 2026</time>
+                    <div>
+                        <h2>Alembro APP <span>1.1.13</span></h2>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li>Pedidos separados em etapas: em edição, rascunho, orçamento, finalizado e perdido</li>
+                            <li>Orçamento perdido registra o motivo e pode ser retomado depois</li>
+                            <li>Filtros da lista de pedidos por etapa e por data</li>
+                            <li>Recomendação feita na visita pode virar um pedido, já com produtos e quantidades</li>
+                            <li>Limite de crédito e títulos vencidos aparecem na mesma janela ao finalizar, avisando ou bloqueando conforme a regra da empresa</li>
+                            <li>Aviso de títulos vencidos já ao escolher o cliente</li>
+                            <li>Janela de contas com resumo de vencidos e histórico de pagamento</li>
+                            <li>Relacionamento com avisos, lista "Quem atender" e resumo "Seu mês"</li>
+                            <li>Data e hora da visita podem ser editadas (até 7 dias antes do registro)</li>
+                        </ul>
+                        <h3>Correções</h3>
+                        <ul>
+                            <li>A sincronização não desfaz mais pedidos salvos, excluídos ou perdidos enquanto a lista era baixada</li>
+                            <li>A sincronização não desfaz mais visitas que ainda aguardavam envio</li>
+                            <li>Corrigida a escolha de produtos quando o catálogo ainda não tinha sido baixado</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="office">
+                    <time datetime="2026-11-27">27 nov 2026</time>
+                    <div>
+                        <h2>Alembro Office <span>1.3.22</span></h2>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li>CRM: aba Resultados, com carteira atendida, funil da visita até o pedido e orçamentos perdidos</li>
+                            <li>CRM: aviso de visita lançada depois do dia em que aconteceu</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="ai">
+                    <time datetime="2026-11-24">24 nov 2026</time>
+                    <div>
+                        <h2>Alembro AI</h2>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li>Login por usuário</li>
+                            <li>Gerenciador de usuários e configurações</li>
+                            <li>Gasto estimado da IA por dia, mês, usuário e modelo</li>
+                            <li>A consulta de um cliente inclui todos os cadastros do mesmo responsável</li>
+                        </ul>
+                        <h3>Outras mudanças</h3>
+                        <ul>
+                            <li>Novo nome e ícone do Alembro AI</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="office">
+                    <time datetime="2026-11-23">23 nov 2026</time>
+                    <div>
+                        <h2>Alembro Office <span>1.3.21</span></h2>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li>Recebimento: tipo (fornecedor, transferência ou devolução) na lista e no detalhe</li>
+                            <li>CPF/CNPJ na referência das observações</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="stock">
+                    <time datetime="2026-11-23">23 nov 2026</time>
+                    <div>
+                        <h2>Alembro STOCK <span>1.1.19</span></h2>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li>Tipo de recebimento no topo do checklist: fornecedor, transferência ou devolução, com a descrição de cada opção</li>
+                            <li>O tipo escolhido define a lista de origens: fornecedores, clientes ou filiais</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="ai">
+                    <time datetime="2026-11-23">23 nov 2026</time>
+                    <div>
+                        <h2>Alembro AI</h2>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li>Ligação com os dados do ERP, com acesso somente de leitura</li>
+                            <li>24 consultas novas</li>
+                            <li>Busca de cliente, produto, marca e vendedor pelo nome</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="ai">
+                    <time datetime="2026-11-18">18 nov 2026</time>
+                    <div>
+                        <h2>Alembro AI</h2>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li>Medidor do tamanho da conversa, com opção de compactar</li>
+                        </ul>
+                        <h3>Outras mudanças</h3>
+                        <ul>
+                            <li>Novo visual do chat, das configurações e da lista de conversas</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="office">
+                    <time datetime="2026-11-17">17 nov 2026</time>
+                    <div>
+                        <h2>Alembro Office <span>1.3.20</span></h2>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li>Recebimento: imagens e PDFs anexados abrem no histórico do termo e entram no PDF exportado</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="ai">
+                    <time datetime="2026-11-16">16 nov 2026</time>
+                    <div>
+                        <h2>Alembro AI</h2>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li>Claude como opção, além do modelo local</li>
+                            <li>CPF e CNPJ trocados por apelidos antes de sair da empresa</li>
+                            <li>Custo de cada pergunta</li>
+                            <li>Estoque por marca, aceitando erro de digitação</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="office">
+                    <time datetime="2026-11-13">13 nov 2026</time>
+                    <div>
+                        <h2>Alembro Office <span>1.3.19</span></h2>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li>Recebimento: adicionar e remover fotos do checklist e do termo</li>
+                            <li>Avarias: observação nas baixas</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="office">
+                    <time datetime="2026-11-12">12 nov 2026</time>
+                    <div>
+                        <h2>Alembro Office <span>1.3.18</span></h2>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li>Avarias: consulta de baixas por período, com PDF</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="stock">
+                    <time datetime="2026-11-11">11 nov 2026</time>
+                    <div>
+                        <h2>Alembro STOCK <span>1.1.17</span></h2>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li>Unidade visível em todas as telas para quem tem mais de uma</li>
+                            <li>Aviso de avaria já aberta também na avaria avulsa</li>
+                        </ul>
+                        <h3>Outras mudanças</h3>
+                        <ul>
+                            <li>O termo de não conformidade pede o que aconteceu e pelo menos uma foto, avisando o que falta</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="ai">
+                    <time datetime="2026-11-11">11 nov 2026</time>
+                    <div>
+                        <h2>Alembro AI</h2>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li>Várias conversas salvas</li>
+                        </ul>
+                        <h3>Outras mudanças</h3>
+                        <ul>
+                            <li>Respostas mais rápidas</li>
+                            <li>Tabelas largas rolam para o lado</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="ai">
+                    <time datetime="2026-11-10">10 nov 2026</time>
+                    <div>
+                        <h2>Alembro AI</h2>
+                        <p>Primeira versão.</p>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li>Chat com modelo de IA local</li>
+                            <li>Consultas de faturamento, metas, inadimplência, contas a pagar, estoque e compras</li>
+                            <li>Busca de produto e cliente que aceita erro de digitação</li>
+                            <li>Tema claro e escuro</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="stock">
+                    <time datetime="2026-11-06">6 nov 2026</time>
+                    <div>
+                        <h2>Alembro STOCK <span>1.1.16</span></h2>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li>Voltar do termo ao checklist para corrigir respostas</li>
+                        </ul>
+                        <h3>Correções</h3>
+                        <ul>
+                            <li>Corrigido o botão "Sair"</li>
+                        </ul>
+                        <h3>Outras mudanças</h3>
+                        <ul>
+                            <li>Telas de erro padronizadas</li>
+                            <li>Excluir a conta pede a senha e remove só o acesso ao STOCK</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="office">
+                    <time datetime="2026-11-05">5 nov 2026</time>
+                    <div>
+                        <h2>Alembro Office <span>1.3.17</span></h2>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li>Compras: painel com recebimentos, taxa de não conformidade e ranking de fornecedores e motivos</li>
+                            <li>Recebimento: documentos na conclusão do termo e nome de quem concluiu</li>
+                            <li>Perguntas do checklist podem ser marcadas como críticas</li>
+                        </ul>
+                        <h3>Outras mudanças</h3>
+                        <ul>
+                            <li>Consultas mais rápidas</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="stock">
+                    <time datetime="2026-11-05">5 nov 2026</time>
+                    <div>
+                        <h2>Alembro STOCK <span>1.1.15</span></h2>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li>Avaria avulsa: registro fora de uma contagem, com catálogo disponível sem internet</li>
+                        </ul>
+                        <h3>Correções</h3>
+                        <ul>
+                            <li>Corrigida a escolha de data</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="office">
+                    <time datetime="2026-11-03">3 nov 2026</time>
+                    <div>
+                        <h2>Alembro Office <span>1.3.15</span></h2>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li>Estoque: composição das divergências e progresso por usuário</li>
+                            <li>Recebimento: situação dos termos e dias em aberto</li>
+                        </ul>
+                        <h3>Outras mudanças</h3>
+                        <ul>
+                            <li>Indicadores de estoque consideram só divergências em aberto</li>
+                            <li>Permissões organizadas por área</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="stock">
+                    <time datetime="2026-10-30">30 out 2026</time>
+                    <div>
+                        <h2>Alembro STOCK <span>1.1.14</span></h2>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li>Fotos podem vir da galeria, além da câmera</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="office">
+                    <time datetime="2026-10-28">28 out 2026</time>
+                    <div>
+                        <h2>Alembro Office <span>1.3.14</span></h2>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li>Recebimento: permissões por usuário para mudar status, editar e comentar termos</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="office">
+                    <time datetime="2026-10-27">27 out 2026</time>
+                    <div>
+                        <h2>Alembro Office <span>1.3.13</span></h2>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li>Estoque: painel de avarias, com PDF para os vendedores</li>
+                            <li>Visualizador de fotos com zoom e giro</li>
+                            <li>Recebimento: PDF do termo e termo avulso pelo site</li>
+                            <li>Documentos anexados em termos, atendimentos e contratos</li>
+                            <li>Compras: termos de não conformidade no histórico do fornecedor</li>
+                            <li>Frota: observação do veículo</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="stock">
+                    <time datetime="2026-10-23">23 out 2026</time>
+                    <div>
+                        <h2>Alembro STOCK <span>1.1.13</span></h2>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li>Avaria por lote, cada uma com quantidade, fotos e observação</li>
+                            <li>Aviso quando o produto já tem avaria aberta</li>
+                            <li>Descrição opcional nas fotos do recebimento e do termo</li>
+                        </ul>
+                        <h3>Correções</h3>
+                        <ul>
+                            <li>Teclado fecha ao tocar fora e não reabre sozinho</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="office">
+                    <time datetime="2026-10-21">21 out 2026</time>
+                    <div>
+                        <h2>Alembro Office <span>1.3.12</span></h2>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li>Compras: consulta de créditos com fornecedores</li>
+                            <li>Estoque: avarias e baixa no quadro de divergências</li>
+                            <li>Recebimento: gestão das perguntas do checklist</li>
+                            <li>CRM: legenda nas fotos das visitas</li>
+                        </ul>
+                        <h3>Correções</h3>
+                        <ul>
+                            <li>Horários de recebimento e contagem corrigidos para o fuso de Brasília</li>
+                        </ul>
+                        <h3>Outras mudanças</h3>
+                        <ul>
+                            <li>Menu reorganizado em Operações: Processos, Frota, Compras e Estoque</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="stock">
+                    <time datetime="2026-10-21">21 out 2026</time>
+                    <div>
+                        <h2>Alembro STOCK <span>1.1.12</span></h2>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li>Perguntas do checklist configuráveis por empresa</li>
+                            <li>Termo de não conformidade avulso, sem checklist</li>
+                            <li>Produtos do termo escolhidos em um catálogo com busca</li>
+                            <li>Quantidade avariada na contagem</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="app">
+                    <time datetime="2026-10-13">13 out 2026</time>
+                    <div>
+                        <h2>Alembro APP <span>1.1.12</span></h2>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li>Legenda em cada foto da visita, que também aparece no PDF</li>
+                            <li>Tipos de visita configuráveis por empresa</li>
+                        </ul>
+                        <h3>Correções</h3>
+                        <ul>
+                            <li>Indicador de margem desativado na empresa não aparece mais no novo pedido</li>
+                            <li>Corrigido o nome da empresa, que podia aparecer como "Empresa Não Informada"</li>
+                        </ul>
+                        <h3>Outras mudanças</h3>
+                        <ul>
+                            <li>Câmera e marcação de fotos mais rápidas</li>
+                            <li>Botão de menu flutuante na tela inicial</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="stock">
+                    <time datetime="2026-10-13">13 out 2026</time>
+                    <div>
+                        <h2>Alembro STOCK <span>1.1.11</span></h2>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li>O termo mostra as perguntas que o geraram</li>
+                        </ul>
+                        <h3>Outras mudanças</h3>
+                        <ul>
+                            <li>Avaria passa a exigir foto</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="stock">
+                    <time datetime="2026-10-07">7 out 2026</time>
+                    <div>
+                        <h2>Alembro STOCK <span>1.1.0</span></h2>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li><strong>Recebimento de mercadoria</strong>: checklist com perguntas para semente, lote e validade</li>
+                            <li>Termo de não conformidade com fotos</li>
+                            <li>Rascunho do recebimento salvo no celular, para continuar depois</li>
+                            <li>Login próprio do STOCK, com módulos por usuário</li>
+                            <li>Seletor de unidade</li>
+                            <li>Produto fora do estoque na contagem, com lotes</li>
+                            <li>Observação, marcação de avaria e até 10 fotos por produto</li>
+                        </ul>
+                        <h3>Correções</h3>
+                        <ul>
+                            <li>Corrigida a exclusão de contagens pendentes sem internet</li>
+                        </ul>
+                        <h3>Outras mudanças</h3>
+                        <ul>
+                            <li>Novo fundo das telas e mensagens de erro mais simples</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="office">
+                    <time datetime="2026-10-05">5 out 2026</time>
+                    <div>
+                        <h2>Alembro Office <span>1.3.11</span></h2>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li><strong>Recebimento de Mercadoria</strong>, com fotos e histórico do termo de não conformidade</li>
+                            <li>Nova consulta de fornecedores</li>
+                            <li>Estoque: indicação de produto extra e de lote digitado à mão</li>
+                        </ul>
+                        <h3>Outras mudanças</h3>
+                        <ul>
+                            <li>Veículo excluído mantém o histórico</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="office">
+                    <time datetime="2026-09-11">11 set 2026</time>
+                    <div>
+                        <h2>Alembro Office <span>1.3.10</span></h2>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li><strong>Frota</strong>: cadastro, edição e exclusão de veículos</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="office">
+                    <time datetime="2026-09-10">10 set 2026</time>
+                    <div>
+                        <h2>Alembro Office <span>1.3.9</span></h2>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li><strong>CRM para o gestor</strong>: visitas, agenda e agendamentos vindos do APP</li>
+                            <li>Estoque: progresso semanal e status "Não se aplica" no calendário</li>
+                        </ul>
+                        <h3>Outras mudanças</h3>
+                        <ul>
+                            <li>A contagem mensal repete sempre no mesmo dia da semana</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="app">
+                    <time datetime="2026-09-10">10 set 2026</time>
+                    <div>
+                        <h2>Alembro APP <span>1.1.11</span></h2>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li>Agendamentos de compromissos com clientes, que depois podem virar visita</li>
+                            <li>Agenda mensal com os compromissos e retornos de cada dia</li>
+                            <li>Filtros de visitas por período e por um ou mais clientes</li>
+                            <li>Exportação do histórico de visitas em PDF</li>
+                        </ul>
+                        <h3>Outras mudanças</h3>
+                        <ul>
+                            <li>O Relacionamento sincroniza ao abrir a tela principal do módulo; as demais telas abrem direto</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="app">
+                    <time datetime="2026-09-01">1 set 2026</time>
+                    <div>
+                        <h2>Alembro APP <span>1.1.10</span></h2>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li>Novo módulo <strong>Relacionamento com Clientes</strong> (conforme a configuração da empresa):<ul><li>Registro de visitas, recomendações e diagnósticos</li><li>Fotos com marcação por cima, enviadas quando a conexão permite</li><li>Jornada do dia com os retornos agendados, com ou sem horário</li><li>Edição e exclusão de registros do dia</li><li>Exportação de uma visita em PDF</li></ul></li>
+                            <li>Indicador na lista de clientes mostra há quanto tempo o grupo não tem interação</li>
+                            <li>O pedido em edição é salvo automaticamente</li>
+                            <li>Pedidos salvos podem ser excluídos ou marcados como orçamento perdido</li>
+                            <li>Endereço completo no cadastro do cliente</li>
+                            <li>CPF/CNPJ e endereço no PDF do pedido</li>
+                            <li>Configuração do que fazer quando o preço fica abaixo do mínimo: nada, avisar ou bloquear</li>
+                            <li>Configuração para mostrar ou esconder os limites do cliente</li>
+                        </ul>
+                        <h3>Correções</h3>
+                        <ul>
+                            <li>Ajustes de textos e valores que ultrapassavam o espaço nos cartões</li>
+                            <li>Os botões "Salvar" e "Finalizar" não carregam mais ao mesmo tempo</li>
+                            <li>Menos erros de tempo esgotado em rede fraca: o app testa a conexão antes de sincronizar</li>
+                        </ul>
+                        <h3>Outras mudanças</h3>
+                        <ul>
+                            <li>Fundo verde-claro em todo o app</li>
+                            <li>No iPhone, passa a exigir iOS 15 ou superior</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="stock">
+                    <time datetime="2026-09-01">1 set 2026</time>
+                    <div>
+                        <h2>Alembro STOCK <span>1.0.10</span></h2>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li>O valor da primeira tentativa aparece como sugestão ao recontar</li>
+                        </ul>
+                        <h3>Correções</h3>
+                        <ul>
+                            <li>Toque duplo não envia mais a validação duas vezes</li>
+                            <li>Contagem agendada some da tela inicial ao ser finalizada</li>
+                        </ul>
+                        <h3>Outras mudanças</h3>
+                        <ul>
+                            <li>A contagem só é finalizada com a confirmação do servidor</li>
+                            <li>No iPhone, passa a exigir iOS 15 ou superior</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="app">
+                    <time datetime="2026-08-12">12 ago 2026</time>
+                    <div>
+                        <h2>Alembro APP <span>1.1.9</span></h2>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li>O PDF do pedido abre em pré-visualização, com opções de imprimir e compartilhar</li>
+                            <li>Valor total de cada produto no pedido e no resumo</li>
+                        </ul>
+                        <h3>Outras mudanças</h3>
+                        <ul>
+                            <li>Produtos do pedido listados em ordem invertida</li>
+                            <li>Novo visual da tela de falta de conexão e das janelas</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="stock">
+                    <time datetime="2026-08-07">7 ago 2026</time>
+                    <div>
+                        <h2>Alembro STOCK <span>1.0.9</span></h2>
+                        <h3>Outras mudanças</h3>
+                        <ul>
+                            <li>Mais tolerância a internet lenta</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="office">
+                    <time datetime="2026-08-05">5 ago 2026</time>
+                    <div>
+                        <h2>Alembro Office <span>1.3.8</span></h2>
+                        <h3>Correções</h3>
+                        <ul>
+                            <li>Produtos não aparecem mais duplicados quando o mesmo lote existe em mais de uma filial</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="office">
+                    <time datetime="2026-07-22">22 jul 2026</time>
+                    <div>
+                        <h2>Alembro Office <span>1.3.6</span></h2>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li>Estoque: progresso anual das contagens</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="stock">
+                    <time datetime="2026-07-21">21 jul 2026</time>
+                    <div>
+                        <h2>Alembro STOCK <span>1.0.7</span></h2>
+                        <h3>Outras mudanças</h3>
+                        <ul>
+                            <li>A contagem passa a ter uma fase só: a divergência aparece logo ao validar</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="office">
+                    <time datetime="2026-07-01">1 jul 2026</time>
+                    <div>
+                        <h2>Alembro Office <span>1.3.5</span></h2>
+                        <h3>Correções</h3>
+                        <ul>
+                            <li>Corrigidas as divergências do primeiro e do último dia do mês</li>
+                        </ul>
+                        <h3>Outras mudanças</h3>
+                        <ul>
+                            <li>Excluir uma classe do calendário exclui também os agendamentos dela</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="app">
+                    <time datetime="2026-06-25">25 jun 2026</time>
+                    <div>
+                        <h2>Alembro APP <span>1.1.8</span></h2>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li>Indicador de margem do produto e do pedido, pela cor do valor líquido</li>
+                            <li>Valor base e valor líquido no cartão do produto</li>
+                        </ul>
+                        <h3>Correções</h3>
+                        <ul>
+                            <li>O PDF às vezes saía sem o nome da empresa</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="stock">
+                    <time datetime="2026-06-24">24 jun 2026</time>
+                    <div>
+                        <h2>Alembro STOCK <span>1.0.5</span></h2>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li>Rascunho livre para anotações na contagem</li>
+                            <li>Na recontagem, o app indica se a quantidade total está correta</li>
+                            <li>Classe sem produto em estoque é finalizada automaticamente</li>
+                        </ul>
+                        <h3>Correções</h3>
+                        <ul>
+                            <li>Lote extra não some mais ao sair da tela</li>
+                        </ul>
+                        <h3>Outras mudanças</h3>
+                        <ul>
+                            <li>Datas do lote em destaque</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="office">
+                    <time datetime="2026-06-22">22 jun 2026</time>
+                    <div>
+                        <h2>Alembro Office <span>1.3.1</span></h2>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li>Seletor de unidade na barra superior, com a opção "Todas as Unidades"</li>
+                            <li>Contratos: busca por nome ou ID e opção de somar ou não nas contas</li>
+                        </ul>
+                        <h3>Outras mudanças</h3>
+                        <ul>
+                            <li>Contas vencidas da tela inicial incluem contratos e cheques</li>
+                            <li>Observações só podem ser editadas ou excluídas por quem as criou</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="office">
+                    <time datetime="2026-06-16">16 jun 2026</time>
+                    <div>
+                        <h2>Alembro Office <span>1.3.0</span></h2>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li>Financeiro: tela de Vencimento de Contas, com filtros e totais</li>
+                            <li>Financeiro: novo painel inicial</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="office">
+                    <time datetime="2026-06-15">15 jun 2026</time>
+                    <div>
+                        <h2>Alembro Office <span>1.2.5</span></h2>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li>Contratos: baixas parciais com histórico</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="office">
+                    <time datetime="2026-06-11">11 jun 2026</time>
+                    <div>
+                        <h2>Alembro Office <span>1.2.4</span></h2>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li>Financeiro: editar e excluir atendimentos do próprio dia</li>
+                            <li>Notificações de retorno para contratos</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="stock">
+                    <time datetime="2026-06-10">10 jun 2026</time>
+                    <div>
+                        <h2>Alembro STOCK <span>1.0.4</span></h2>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li>Fabricação e vencimento no lote extra</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="office">
+                    <time datetime="2026-06-03">3 jun 2026</time>
+                    <div>
+                        <h2>Alembro Office <span>1.2.2</span></h2>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li>Divergências com lote, fabricação e validade</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="stock">
+                    <time datetime="2026-06-03">3 jun 2026</time>
+                    <div>
+                        <h2>Alembro STOCK <span>1.0.3</span></h2>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li>Data de fabricação junto do vencimento do lote</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="stock">
+                    <time datetime="2026-06-01">1 jun 2026</time>
+                    <div>
+                        <h2>Alembro STOCK <span>1.0.2</span></h2>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li>Contagens do dia direto na tela inicial</li>
+                        </ul>
+                        <h3>Correções</h3>
+                        <ul>
+                            <li>Os campos voltam a zerar ao iniciar a recontagem</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="office">
+                    <time datetime="2026-05-30">30 mai 2026</time>
+                    <div>
+                        <h2>Alembro Office <span>1.2.0</span></h2>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li>Estoque: calendário de contagens com repetição e quadro de divergências</li>
+                            <li>Escolha de unidade no Estoque</li>
+                            <li>Perda financeira calculada pelo preço de custo</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="stock">
+                    <time datetime="2026-05-26">26 mai 2026</time>
+                    <div>
+                        <h2>Alembro STOCK <span>1.0.1</span></h2>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li>Busca de classe por nome ou código</li>
+                            <li>Marca do produto, com busca e ordenação</li>
+                            <li>Vencimento do lote e observação por produto</li>
+                            <li>Contagem finalizada sem internet fica em fila até a conexão voltar</li>
+                            <li>Opção de ver a senha no login</li>
+                        </ul>
+                        <h3>Outras mudanças</h3>
+                        <ul>
+                            <li>Confirmação antes de finalizar a recontagem</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="office">
+                    <time datetime="2026-05-22">22 mai 2026</time>
+                    <div>
+                        <h2>Alembro Office <span>1.1.1</span></h2>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li>Nova área de RH, com as manifestações da ouvidoria</li>
+                            <li>Primeira versão do módulo de Estoque</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="stock">
+                    <time datetime="2026-05-19">19 mai 2026</time>
+                    <div>
+                        <h2>Alembro STOCK <span>1.0.0</span></h2>
+                        <p>Primeira versão.</p>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li>Contagem de estoque por classes, com lotes e lote extra</li>
+                            <li>Conferência com o servidor e recontagem dos itens divergentes</li>
+                            <li>Finalizar, retomar e excluir contagens pendentes</li>
+                            <li>Funcionamento sem internet</li>
+                            <li>Calculadora embutida</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="app">
+                    <time datetime="2026-05-18">18 mai 2026</time>
+                    <div>
+                        <h2>Alembro APP <span>1.1.6</span></h2>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li>Atualização do app direto pela Play Store</li>
+                        </ul>
+                        <h3>Correções</h3>
+                        <ul>
+                            <li>Estoque e disponível não quebram mais o cartão do produto</li>
+                            <li>Não é possível finalizar pedido com produto de quantidade zero</li>
+                            <li>As telas mostram os dados salvos mesmo quando a sincronização falha</li>
+                            <li>Instalação inválida ou adulterada é desconectada</li>
+                        </ul>
+                        <h3>Outras mudanças</h3>
+                        <ul>
+                            <li>Janelas padronizadas e ajuste das cores</li>
+                            <li>Arquivo de log menor</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="office">
+                    <time datetime="2026-05-07">7 mai 2026</time>
+                    <div>
+                        <h2>Alembro Office <span>1.0.1</span></h2>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li>Atendimentos separados em cobrança e lembrete, com filtro</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="app">
+                    <time datetime="2026-05-05">5 mai 2026</time>
+                    <div>
+                        <h2>Alembro APP <span>1.1.5</span></h2>
+                        <h3>Outras mudanças</h3>
+                        <ul>
+                            <li>Adequações às exigências da Play Store</li>
+                            <li>Banco de dados interno trocado para funcionar em aparelhos Android mais novos</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="app">
+                    <time datetime="2026-05-05">5 mai 2026</time>
+                    <div>
+                        <h2>Alembro APP <span>1.1.4</span></h2>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li>Aviso ou bloqueio quando o pedido deixa o saldo do cliente negativo</li>
+                            <li>Lembretes nos produtos</li>
+                            <li>Lista de contas do cliente reorganizada, com valor original, número da nota e totais</li>
+                            <li>Confirmação antes de remover um produto do pedido</li>
+                            <li>Opção de ver a senha no login</li>
+                        </ul>
+                        <h3>Correções</h3>
+                        <ul>
+                            <li>Corrigida a loja usada no novo pedido</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="office">
+                    <time datetime="2026-05-02">2 mai 2026</time>
+                    <div>
+                        <h2>Alembro Office <span>1.0.0</span></h2>
+                        <p>Primeira versão para várias empresas.</p>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li>Dados separados por empresa e unidade, com módulos configuráveis por usuário</li>
+                            <li>Escolha de filial em contratos e atendimentos</li>
+                            <li>Média de dias de pagamento do cliente</li>
+                        </ul>
+                        <h3>Outras mudanças</h3>
+                        <ul>
+                            <li>Nova logo</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="app">
+                    <time datetime="2026-04-29">29 abr 2026</time>
+                    <div>
+                        <h2>Alembro APP <span>1.1.3</span></h2>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li>Versão para iPhone</li>
+                            <li>Menu lateral com sair, excluir conta e política de privacidade</li>
+                            <li>Escolha do tipo de documento: pedido ou orçamento</li>
+                        </ul>
+                        <h3>Correções</h3>
+                        <ul>
+                            <li>Valores altos não quebram mais a lista de pedidos</li>
+                            <li>Mensagem clara quando há tentativas demais em pouco tempo</li>
+                        </ul>
+                        <h3>Outras mudanças</h3>
+                        <ul>
+                            <li>Novos ícones</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="app">
+                    <time datetime="2026-04-23">23 abr 2026</time>
+                    <div>
+                        <h2>Alembro APP <span>1.1.2</span></h2>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li>Copiar um pedido existente para criar um novo</li>
+                        </ul>
+                        <h3>Correções</h3>
+                        <ul>
+                            <li>Nome longo do cliente quebra linha no cartão do pedido</li>
+                            <li>Limites calculados não aparecem na visão de todos os clientes</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="app">
+                    <time datetime="2026-04-14">14 abr 2026</time>
+                    <div>
+                        <h2>Alembro APP <span>1.1.1</span></h2>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li>Valores unitários no PDF, com opção de mostrar ou esconder</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="app">
+                    <time datetime="2026-04-10">10 abr 2026</time>
+                    <div>
+                        <h2>Alembro APP <span>1.1.0</span></h2>
+                        <p>Primeira versão do <strong>Alembro APP</strong> para várias empresas. A numeração recomeçou aqui.</p>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li>Nova marca, com novo visual no login e na tela inicial</li>
+                            <li>Cada empresa com suas lojas e estoques</li>
+                            <li>Telas e permissões conforme a configuração da empresa e do usuário</li>
+                            <li>Preço mínimo e limite de crédito conferidos no pedido</li>
+                            <li>Todas as parcelas com vencimento editável, dentro do limite configurado</li>
+                            <li>Data de entrega e observação do pedido configuráveis</li>
+                            <li>Limites calculados e observações financeiras conforme a configuração</li>
+                            <li>Opção de ver todos os clientes, além da própria carteira</li>
+                            <li>PDF do pedido ou orçamento</li>
+                        </ul>
+                        <h3>Correções</h3>
+                        <ul>
+                            <li>Usuário, aparelho ou licença desativados desconectam na hora</li>
+                            <li>Mensagens de erro mais claras</li>
+                            <li>Abertura do app organizada, sem telas piscando</li>
+                        </ul>
+                        <h3>Outras mudanças</h3>
+                        <ul>
+                            <li>A administração de usuários saiu do app</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="app">
+                    <time datetime="2026-03-23">23 mar 2026</time>
+                    <div>
+                        <h2>Alembro APP <span>4.1.0</span></h2>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li>Data de entrega e observação ao finalizar o pedido</li>
+                            <li>Quantidade de observações financeiras do cliente e do grupo</li>
+                        </ul>
+                        <h3>Correções</h3>
+                        <ul>
+                            <li>Clientes que saíram da carteira não ficam mais na lista</li>
+                            <li>A alteração do vencimento fica limitada a 4 dias</li>
+                            <li>Telas não ficam mais por baixo das barras do sistema</li>
+                        </ul>
+                        <h3>Outras mudanças</h3>
+                        <ul>
+                            <li>Acréscimo e desconto do pedido informados somente em porcentagem</li>
+                            <li>Sincronização mais leve, sem travar a tela</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="office">
+                    <time datetime="2026-03-23">23 mar 2026</time>
+                    <div>
+                        <h2>Alembro Office <span>0.9.3</span></h2>
+                        <h3>Outras mudanças</h3>
+                        <ul>
+                            <li>Consulta de gastos com rolagem contínua</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="office">
+                    <time datetime="2026-03-13">13 mar 2026</time>
+                    <div>
+                        <h2>Alembro Office <span>0.9.2</span></h2>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li>Notificações que levam direto ao cliente</li>
+                            <li>Escolha das contas que somam no total do cliente</li>
+                        </ul>
+                        <h3>Outras mudanças</h3>
+                        <ul>
+                            <li>Novo login</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="office">
+                    <time datetime="2026-03-09">9 mar 2026</time>
+                    <div>
+                        <h2>Alembro Office <span>0.9.1</span></h2>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li>Gastos: painel inicial, notas vinculadas à frota e consulta com filtros</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="office">
+                    <time datetime="2026-03-04">4 mar 2026</time>
+                    <div>
+                        <h2>Alembro Office <span>0.9.0</span></h2>
+                        <p>Sistema refeito, com interface nova e mais rápida.</p>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li>Tela inicial com resumos conforme o perfil do usuário</li>
+                            <li>Financeiro: consulta por grupo, última venda, limites e médias de atraso</li>
+                            <li>Contratos: cadastro, edição e consulta</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="app">
+                    <time datetime="2026-02-19">19 fev 2026</time>
+                    <div>
+                        <h2>Alembro APP <span>4.0.0</span></h2>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li><strong>Pedidos</strong>: criar, salvar, editar, finalizar e consultar pedidos</li>
+                            <li>Preço pela lista do cliente, desconto ou acréscimo por produto e no total</li>
+                            <li>Formas de pagamento com parcelas e vencimento editável</li>
+                            <li>Quantidades com casas decimais</li>
+                            <li><strong>Funcionamento sem internet</strong>: dados guardados no aparelho e envios em fila até a conexão voltar</li>
+                            <li>Contas a receber do cliente e do grupo</li>
+                            <li>Novo visual em todo o app</li>
+                        </ul>
+                        <h3>Correções</h3>
+                        <ul>
+                            <li>Teclado não abre mais sozinho ao fechar janelas</li>
+                            <li>A pesquisa de clientes não é perdida ao registrar uma observação</li>
+                            <li>Datas e horários padronizados</li>
+                            <li>Corrigida a troca de senha de usuário</li>
+                        </ul>
+                        <h3>Outras mudanças</h3>
+                        <ul>
+                            <li>Carregamento das telas e pesquisa mais rápidos</li>
+                            <li>Removidas as notificações de aniversário e de cliente inativo</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="office">
+                    <time datetime="2025-12-17">17 dez 2025</time>
+                    <div>
+                        <h2>Alembro Office <span>0.8.2</span></h2>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li>Financeiro: total de cada lista de contas, dias de atraso, média e percentual</li>
+                        </ul>
+                        <h3>Correções</h3>
+                        <ul>
+                            <li>Corrigidos os nomes de usuário nos atendimentos</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="office">
+                    <time datetime="2025-11-17">17 nov 2025</time>
+                    <div>
+                        <h2>Alembro Office <span>0.8.1</span></h2>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li>Gastos: empresa, valor bruto e total com desconto</li>
+                        </ul>
+                        <h3>Outras mudanças</h3>
+                        <ul>
+                            <li>Notificações e atendimentos do mais recente para o mais antigo</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="app">
+                    <time datetime="2025-11-05">5 nov 2025</time>
+                    <div>
+                        <h2>Alembro APP <span>3.1.0</span></h2>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li>Tela de administração: criar, editar e bloquear usuários</li>
+                            <li>Acesso vinculado a aparelho autorizado</li>
+                            <li>Observações dos clientes, com data e marcação de visita</li>
+                            <li>Indicador de há quanto tempo o cliente não tem interação</li>
+                            <li>Notificação de clientes sem compras recentes</li>
+                            <li>Aniversariantes no topo da carteira</li>
+                        </ul>
+                        <h3>Outras mudanças</h3>
+                        <ul>
+                            <li>A última pesquisa fica salva</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="app">
+                    <time datetime="2025-09-15">15 set 2025</time>
+                    <div>
+                        <h2>Alembro APP <span>2.1.0</span></h2>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li>Notificações e janela de aniversariantes do dia</li>
+                        </ul>
+                        <h3>Outras mudanças</h3>
+                        <ul>
+                            <li>O app passa a se chamar Alembro</li>
+                            <li>Limite de espera quando a conexão está ruim</li>
+                            <li>O preço mínimo deixa de ser exibido no estoque</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="office">
+                    <time datetime="2025-09-13">13 set 2025</time>
+                    <div>
+                        <h2>Alembro Office <span>0.8.0</span></h2>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li>Nova área de Compras</li>
+                            <li>Limites do cliente no Financeiro</li>
+                        </ul>
+                        <h3>Outras mudanças</h3>
+                        <ul>
+                            <li>Menu adaptado a telas menores</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="app">
+                    <time datetime="2025-08-20">20 ago 2025</time>
+                    <div>
+                        <h2>Alembro APP <span>2.0.1</span></h2>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li>Carteira de clientes com limites, saldos, responsável e totais</li>
+                            <li>Envio automático quando a conexão volta</li>
+                            <li>Código do produto no estoque</li>
+                            <li>Botão de sair</li>
+                            <li>Registro de erros para suporte</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="office">
+                    <time datetime="2025-07-25">25 jul 2025</time>
+                    <div>
+                        <h2>Alembro Office <span>0.7.1</span></h2>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li>Gastos: novos filtros e nome de quem lançou</li>
+                        </ul>
+                        <h3>Outras mudanças</h3>
+                        <ul>
+                            <li>Financeiro reorganizado</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="office">
+                    <time datetime="2025-07-14">14 jul 2025</time>
+                    <div>
+                        <h2>Alembro Office <span>0.7.0</span></h2>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li>Novo módulo de Contratos, com o histórico dos quitados</li>
+                            <li>Acesso por módulo para cada usuário</li>
+                        </ul>
+                        <h3>Outras mudanças</h3>
+                        <ul>
+                            <li>Telas mais rápidas</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="office">
+                    <time datetime="2025-07-02">2 jul 2025</time>
+                    <div>
+                        <h2>Alembro Office <span>0.6.1</span></h2>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li>Gastos: filtro por placa, quantidades fracionadas e novos tipos de gasto</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="office">
+                    <time datetime="2025-06-24">24 jun 2025</time>
+                    <div>
+                        <h2>Alembro Office <span>0.6.0</span></h2>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li>Cheques separados das notas</li>
+                            <li>Consulta de gastos</li>
+                            <li>Opção de manter o login salvo por uma semana</li>
+                        </ul>
+                        <h3>Outras mudanças</h3>
+                        <ul>
+                            <li>Novo menu lateral</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="app">
+                    <time datetime="2025-05-19">19 mai 2025</time>
+                    <div>
+                        <h2>Alembro APP <span>1.0.3</span></h2>
+                        <h3>Correções</h3>
+                        <ul>
+                            <li>Se o servidor falhar, o estoque salvo no aparelho é exibido</li>
+                        </ul>
+                        <h3>Outras mudanças</h3>
+                        <ul>
+                            <li>O app passa a usar o servidor na internet</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="app">
+                    <time datetime="2025-05-09">9 mai 2025</time>
+                    <div>
+                        <h2>Alembro APP <span>1.0.1</span></h2>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li>Login com usuário e senha, vinculado ao aparelho</li>
+                            <li>Estoque unificado, com as quantidades de todas as lojas por produto</li>
+                            <li>Sincronização em segundo plano</li>
+                            <li>Aviso de nova versão disponível</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="app">
+                    <time datetime="2025-05-02">2 mai 2025</time>
+                    <div>
+                        <h2>Alembro APP <span>1.0.0</span></h2>
+                        <p>Primeira versão.</p>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li>Consulta de estoque por loja, com pesquisa</li>
+                            <li>Consulta sem internet aos dados já sincronizados</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="office">
+                    <time datetime="2025-04-14">14 abr 2025</time>
+                    <div>
+                        <h2>Alembro Office <span>0.5.0</span></h2>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li>Observações nas notas</li>
+                            <li>Botão com as cobranças do dia</li>
+                        </ul>
+                        <h3>Correções</h3>
+                        <ul>
+                            <li>Correções nas notificações</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="office">
+                    <time datetime="2025-03-28">28 mar 2025</time>
+                    <div>
+                        <h2>Alembro Office <span>0.4.0</span></h2>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li>Novo módulo de Gastos</li>
+                            <li>Relatório dos atendimentos do dia</li>
+                        </ul>
+                        <h3>Outras mudanças</h3>
+                        <ul>
+                            <li>Visual renovado</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="office">
+                    <time datetime="2025-03-17">17 mar 2025</time>
+                    <div>
+                        <h2>Alembro Office <span>0.3.0</span></h2>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li>Consulta de clientes por ID e CPF/CNPJ</li>
+                            <li>Notificações de atendimentos agendados</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="office">
+                    <time datetime="2025-02-20">20 fev 2025</time>
+                    <div>
+                        <h2>Alembro Office <span>0.2.0</span></h2>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li>Áreas de Estoque, Comercial, Gerência e Financeiro</li>
+                            <li>Avisos agendados na página inicial</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="release" data-product="office">
+                    <time datetime="2025-02-07">7 fev 2025</time>
+                    <div>
+                        <h2>Alembro Office <span>0.1.0</span></h2>
+                        <p>Primeira versão.</p>
+                        <h3>Novidades</h3>
+                        <ul>
+                            <li>Login, página inicial e consulta de clientes</li>
+                        </ul>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="wrap">
+            <p>&copy; 2026 Alembro. Todos os direitos reservados.</p>
+            <a href="privacy.html">Política de Privacidade</a>
+            <a href="delete.html">Excluir conta</a>
+        </div>
+    </footer>
+
+    <script>
+        // O filtro fica no endereço (changelog.html#app), então dá para mandar o link de um produto só.
+        const filters = [...document.querySelectorAll('.filters a')];
+        const releases = [...document.querySelectorAll('.release')];
+        function applyFilter() {
+            const active = filters.find(link => link.hash === location.hash) || filters[0];
+            const product = active.hash.slice(1);
+            filters.forEach(link => link === active ? link.setAttribute('aria-current', 'true') : link.removeAttribute('aria-current'));
+            releases.forEach(item => { item.hidden = product !== 'tudo' && item.dataset.product !== product; });
+            updateRoute();
+        }
+
+        // Pontilhado do cabeçalho mostra quanto da página já passou.
+        const route = document.querySelector('.route');
+        function updateRoute() {
+            const room = document.documentElement.scrollHeight - window.innerHeight;
+            route.style.setProperty('--p', room > 0 ? Math.min(1, window.scrollY / room) : 1);
+        }
+        window.addEventListener('hashchange', applyFilter);
+        window.addEventListener('scroll', updateRoute, { passive: true });
+        window.addEventListener('resize', updateRoute);
+        applyFilter();
+    </script>
+</body>
+
+</html>
